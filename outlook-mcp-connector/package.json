@@ -1,0 +1,25 @@
+{
+  "name": "outlook-mcp-connector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote MCP server (Cloudflare Worker) exposing an Outlook/Hotmail mailbox to Claude as a claude.ai Connector, via Microsoft Graph OAuth.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "start": "wrangler dev",
+    "cf-typegen": "wrangler types",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^0.8.1",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "agents": "^0.17.1",
+    "hono": "^4.12.27",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260628.1",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.20.0"
+  }
+}

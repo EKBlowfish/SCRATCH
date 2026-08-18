@@ -1,0 +1,32 @@
+{
+  "name": "outlook-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server giving Claude the same Outlook/Hotmail mailbox access (list, search, read, send, reply, move, manage) that connectors like ChatGPT's Outlook integration use, via the real Microsoft Graph Mail API.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "outlook-mcp-server": "dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/src/index.js",
+    "login": "tsx scripts/login.ts",
+    "logout": "tsx scripts/logout.ts"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^2.16.2",
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "axios": "^1.7.9",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

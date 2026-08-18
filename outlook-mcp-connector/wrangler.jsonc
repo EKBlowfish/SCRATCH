@@ -1,0 +1,49 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "outlook-mcp-connector",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": ["nodejs_compat"],
+  /**
+   * Non-secret configuration. Secrets (MS_CLIENT_ID, MS_CLIENT_SECRET,
+   * COOKIE_ENCRYPTION_KEY) are set separately — see README.md — and must
+   * never be committed here.
+   *
+   * MS_TENANT: "consumers" for personal Hotmail/Outlook.com/Live accounts
+   * only (default), "common" to also allow work/school accounts, or a
+   * specific Azure tenant ID/domain for a single organization.
+   */
+  "vars": {
+    "MS_TENANT": "consumers"
+  },
+  "migrations": [
+    {
+      "new_sqlite_classes": ["OutlookMCP"],
+      "tag": "v1"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "OutlookMCP",
+        "name": "MCP_OBJECT"
+      }
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "<run: npx wrangler kv namespace create OAUTH_KV, then paste the id here>"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "port": 8788
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.env
+
+# Cached OAuth tokens for a signed-in mailbox — never commit these.
+.outlook-mcp-server/
+token-cache.json
